@@ -3,7 +3,8 @@ import 'package:go_router/go_router.dart';
 import '../data/coach_booking_repository.dart';
 
 class CoachesPage extends StatefulWidget {
-  const CoachesPage({super.key});
+  final bool isAdminView;
+  const CoachesPage({super.key, this.isAdminView = false});
 
   @override
   State<CoachesPage> createState() => _CoachesPageState();
@@ -22,20 +23,21 @@ class _CoachesPageState extends State<CoachesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Find a coach')),
+      appBar: widget.isAdminView ? null : AppBar(title: const Text('Find a coach')),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-            child: SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: () => context.push('/my-bookings'),
-                icon: const Icon(Icons.chat_bubble_outline),
-                label: const Text('My bookings and chats'),
+          if (!widget.isAdminView)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () => context.push('/my-bookings'),
+                  icon: const Icon(Icons.chat_bubble_outline),
+                  label: const Text('My bookings and chats'),
+                ),
               ),
             ),
-          ),
           Expanded(
             child: FutureBuilder<List<Map<String, Object?>>>(
               future: _coaches,

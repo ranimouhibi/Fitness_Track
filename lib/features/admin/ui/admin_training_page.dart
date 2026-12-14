@@ -1,9 +1,92 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../workout/ui/pending_requests_page.dart';
+import '../../workout/ui/workout_page.dart';
 
-// Replaced by WorkoutPage(isAdmin: true). Kept so older imports still compile.
-class AdminTrainingPage extends StatelessWidget {
+class AdminTrainingPage extends StatefulWidget {
   const AdminTrainingPage({super.key});
 
   @override
-  Widget build(BuildContext context) => const Scaffold(body: SizedBox.shrink());
+  State<AdminTrainingPage> createState() => _AdminTrainingPageState();
+}
+
+class _AdminTrainingPageState extends State<AdminTrainingPage> with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        elevation: 0,
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF2F6BCB), Color(0xFF173B7A)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+        ),
+        title: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(Icons.fitness_center, color: Colors.white, size: 22),
+            ),
+            SizedBox(width: 12),
+            Text(
+              'Training Management',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+        bottom: TabBar(
+          controller: _tabController,
+          indicatorColor: Colors.white,
+          indicatorWeight: 3,
+          labelColor: Colors.white,
+          unselectedLabelColor: Colors.white60,
+          labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+          tabs: [
+            Tab(
+              icon: Icon(Icons.library_books_outlined, size: 20),
+              text: 'Content',
+            ),
+            Tab(
+              icon: Icon(Icons.pending_actions_outlined, size: 20),
+              text: 'Requests',
+            ),
+          ],
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabController,
+        children: [
+          WorkoutPage(isAdmin: true),
+          PendingRequestsPage(),
+        ],
+      ),
+    );
+  }
 }

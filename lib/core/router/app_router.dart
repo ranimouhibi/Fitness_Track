@@ -12,13 +12,13 @@ import '../../features/nutrition/ui/nutrition_page.dart';
 import '../../features/nutrition/ui/add_food_page.dart';
 import '../../features/nutrition/ui/pending_foods_page.dart';
 import '../../features/store/routes.dart';
-import '../../features/store/ui/admin_orders_page.dart';
-import '../../features/store/ui/store_stats_page.dart';
 import '../../features/coaching/routes.dart';
 import '../../features/coaching/ui/bookings_page.dart';
 import '../../features/progress/routes.dart';
+import '../../features/admin/ui/admin_training_page.dart';
+import '../../features/admin/ui/admin_nutrition_page.dart';
+import '../../features/admin/ui/admin_store_management_page.dart';
 import '../../features/admin/ui/coach_requests_page.dart';
-import '../../features/admin/ui/requests_inbox_page.dart';
 
 // Client-side coaching pages (users browse and book coaches).
 final _userCoachingRoutes = coachingRoutes
@@ -45,17 +45,16 @@ final _coachRoutes = <RouteBase>[
       .where((r) => !r.path.startsWith('/coaches')),
 ];
 
-// Admin pages: the same bar as the user. Training is the admin version of WorkoutPage.
+// Admin pages: simplified navigation with tabs.
 final _adminRoutes = <RouteBase>[
   GoRoute(path: '/admin/profile', builder: (_, __) => const ProfilePage()),
-  GoRoute(path: '/admin/requests', builder: (_, __) => const RequestsInboxPage()),
   GoRoute(
     path: '/admin/training',
-    builder: (_, _) => const WorkoutPage(isAdmin: true),
+    builder: (_, _) => const AdminTrainingPage(),
   ),
   GoRoute(
     path: '/admin/nutrition',
-    builder: (_, __) => const NutritionPage(isAdmin: true),
+    builder: (_, __) => const AdminNutritionPage(),
   ),
   GoRoute(
     path: '/admin/nutrition/add-food',
@@ -65,19 +64,19 @@ final _adminRoutes = <RouteBase>[
     path: '/admin/nutrition/pending-foods',
     builder: (_, __) => const PendingFoodsPage(),
   ),
+  GoRoute(
+    path: '/admin/store',
+    builder: (_, __) => const AdminStoreManagementPage(),
+  ),
   ...storeRoutesFor('/admin/store', admin: true),
-  GoRoute(
-    path: '/admin/orders',
-    builder: (_, __) => const AdminOrdersPage(),
-  ),
-  GoRoute(
-    path: '/admin/stats',
-    builder: (_, __) => const StoreStatsPage(),
-  ),
   GoRoute(
     path: '/admin/coaches',
     builder: (_, _) => const CoachRequestsPage(),
   ),
+  // Keep old routes for backward compatibility
+  GoRoute(path: '/admin/requests', redirect: (_, __) => '/admin/coaches'),
+  GoRoute(path: '/admin/orders', redirect: (_, __) => '/admin/store'),
+  GoRoute(path: '/admin/stats', redirect: (_, __) => '/admin/store'),
 ];
 
 final appRouter = GoRouter(

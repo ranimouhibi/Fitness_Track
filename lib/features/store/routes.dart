@@ -20,9 +20,7 @@ final storeRoutes = storeRoutesFor('/store');
 List<RouteBase> storeRoutesFor(String basePath, {bool admin = false}) => [
       GoRoute(
         path: basePath,
-        builder: (_, _) => admin
-            ? const StoreAdminPage()
-            : StorePage(basePath: basePath),
+        builder: (_, _) => StorePage(basePath: basePath),
       ),
       if (admin) ...[
         GoRoute(

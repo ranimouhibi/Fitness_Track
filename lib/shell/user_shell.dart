@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../core/widgets/sign_out_overlay.dart';
+import '../core/services/session_service.dart';
 
-class UserShell extends StatelessWidget {
+class UserShell extends ConsumerWidget {
   final Widget child;
   final String location;
   const UserShell({super.key, required this.child, required this.location});
 
   static const _tabs = [
-    ('/profile', 'Profile', Icons.person_outline),
     ('/workout', 'Training', Icons.fitness_center),
-    ('/nutrition', 'Nutrition', Icons.apple),
+    ('/nutrition', 'Nutrition', Icons.restaurant_menu),
     ('/store', 'Store', Icons.shopping_bag_outlined),
     ('/coaches', 'Coaches', Icons.groups_outlined),
+    ('/profile', 'Profile', Icons.person_outline),
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final index = _tabs.indexWhere((t) => location.startsWith(t.$1));
     return Scaffold(
-      body: SignOutOverlay(child: child),
+      body: child,
       bottomNavigationBar: NavigationBar(
         selectedIndex: index < 0 ? 0 : index,
         onDestinationSelected: (i) => context.go(_tabs[i].$1),
