@@ -83,7 +83,7 @@ class _AdminNutritionPageState extends State<AdminNutritionPage> with SingleTick
       body: TabBarView(
         controller: _tabController,
         children: [
-          NutritionPage(isAdmin: true),
+          NutritionPage(isAdmin: true, embedded: true),
           PendingFoodsPage(),
         ],
       ),

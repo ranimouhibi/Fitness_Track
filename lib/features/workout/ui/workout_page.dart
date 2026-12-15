@@ -10,7 +10,9 @@ enum _Section { exercises, programs, progress }
 class WorkoutPage extends StatefulWidget {
   /// Admin gets the same page, with Pending requests instead of My requests.
   final bool isAdmin;
-  const WorkoutPage({super.key, this.isAdmin = false});
+  /// Hide AppBar when embedded in admin context to avoid stacking
+  final bool embedded;
+  const WorkoutPage({super.key, this.isAdmin = false, this.embedded = false});
 
   @override
   State<WorkoutPage> createState() => _WorkoutPageState();
@@ -23,7 +25,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: TrainStyle.pageBg,
-      appBar: AppBar(
+      appBar: widget.embedded ? null : AppBar(
         title: const Text('Training',
             style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0.5)),
         centerTitle: false,

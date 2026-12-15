@@ -10,7 +10,8 @@ import 'product_form_page.dart';
 import 'store_widgets.dart';
 
 class StoreAdminPage extends ConsumerStatefulWidget {
-  const StoreAdminPage({super.key});
+  final bool embedded;
+  const StoreAdminPage({super.key, this.embedded = false});
 
   @override
   ConsumerState<StoreAdminPage> createState() => _StoreAdminPageState();
@@ -144,7 +145,7 @@ class _StoreAdminPageState extends ConsumerState<StoreAdminPage> {
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FE),
-      appBar: AppBar(
+      appBar: widget.embedded ? null : AppBar(
         elevation: 0,
         flexibleSpace: Container(
           decoration: BoxDecoration(

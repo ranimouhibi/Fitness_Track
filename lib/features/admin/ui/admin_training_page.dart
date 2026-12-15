@@ -83,7 +83,7 @@ class _AdminTrainingPageState extends State<AdminTrainingPage> with SingleTicker
       body: TabBarView(
         controller: _tabController,
         children: [
-          WorkoutPage(isAdmin: true),
+          WorkoutPage(isAdmin: true, embedded: true),
           PendingRequestsPage(),
         ],
       ),

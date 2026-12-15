@@ -72,8 +72,8 @@ class _AdminStoreManagementPageState extends State<AdminStoreManagementPage>
       body: TabBarView(
         controller: _tabController,
         children: [
-          StoreAdminPage(),
-          AdminOrdersPage(),
+          StoreAdminPage(embedded: true),
+          AdminOrdersPage(embedded: true),
           StoreStatsPage(),
         ],
       ),

@@ -9,7 +9,8 @@ import '../data/store_repository.dart';
 import 'store_widgets.dart';
 
 class AdminOrdersPage extends ConsumerStatefulWidget {
-  const AdminOrdersPage({super.key});
+  final bool embedded;
+  const AdminOrdersPage({super.key, this.embedded = false});
 
   @override
   ConsumerState<AdminOrdersPage> createState() => _AdminOrdersPageState();
@@ -63,7 +64,7 @@ class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FE),
-      appBar: AppBar(
+      appBar: widget.embedded ? null : AppBar(
         elevation: 0,
         flexibleSpace: Container(
           decoration: BoxDecoration(

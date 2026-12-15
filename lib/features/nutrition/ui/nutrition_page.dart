@@ -7,7 +7,8 @@ enum _Section { foods, mealLog, supplements }
 
 class NutritionPage extends StatefulWidget {
   final bool isAdmin;
-  const NutritionPage({super.key, this.isAdmin = false});
+  final bool embedded;
+  const NutritionPage({super.key, this.isAdmin = false, this.embedded = false});
 
   @override
   State<NutritionPage> createState() => _NutritionPageState();
@@ -19,7 +20,7 @@ class _NutritionPageState extends State<NutritionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Nutrition')),
+      appBar: widget.embedded ? null : AppBar(title: const Text('Nutrition')),
       body: Column(
         children: [
           Padding(
