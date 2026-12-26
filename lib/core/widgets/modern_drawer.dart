@@ -474,7 +474,7 @@ class _ModernDrawerState extends ConsumerState<ModernDrawer> {
         ),
       ];
     } else {
-      // Client
+      // Client (user role)
       return [
         _buildSubMenuItem(
           icon: Icons.shopping_bag_outlined,

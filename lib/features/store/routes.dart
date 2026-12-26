@@ -41,6 +41,10 @@ List<RouteBase> storeRoutesFor(String basePath, {bool admin = false}) => [
             allowBuying: false,
           ),
         ),
+        GoRoute(
+          path: '$basePath/orders',
+          builder: (_, _) => OrdersPage(basePath: basePath),
+        ),
       ] else ...[
         GoRoute(
           path: '$basePath/sell',
