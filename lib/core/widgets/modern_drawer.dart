@@ -151,7 +151,7 @@ class _ModernDrawerState extends ConsumerState<ModernDrawer> {
                       ),
                     ),
                     Text(
-                      'Votre espace fitness',
+                      'Your fitness space',
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.9),
                         fontSize: 13,
@@ -387,7 +387,7 @@ class _ModernDrawerState extends ConsumerState<ModernDrawer> {
         child: ListTile(
           leading: const Icon(Icons.logout, color: Colors.red, size: 22),
           title: const Text(
-            'Déconnexion',
+            'Logout',
             style: TextStyle(
               color: Colors.red,
               fontWeight: FontWeight.w600,
@@ -407,12 +407,12 @@ class _ModernDrawerState extends ConsumerState<ModernDrawer> {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Déconnexion'),
-        content: const Text('Êtes-vous sûr de vouloir vous déconnecter ?'),
+        title: const Text('Logout'),
+        content: const Text('Are you sure you want to logout?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Annuler'),
+            child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () {
@@ -422,7 +422,7 @@ class _ModernDrawerState extends ConsumerState<ModernDrawer> {
               context.go('/login');
             },
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Déconnexion'),
+            child: const Text('Logout'),
           ),
         ],
       ),
@@ -441,12 +441,12 @@ class _ModernDrawerState extends ConsumerState<ModernDrawer> {
       return [
         _buildSubMenuItem(
           icon: Icons.inventory_2_outlined,
-          label: 'Gestion Produits',
+          label: 'Product Management',
           route: '/admin/store',
         ),
         _buildSubMenuItem(
           icon: Icons.receipt_long_outlined,
-          label: 'Commandes',
+          label: 'Orders',
           route: '/admin/store/orders',
         ),
       ];
@@ -454,22 +454,22 @@ class _ModernDrawerState extends ConsumerState<ModernDrawer> {
       return [
         _buildSubMenuItem(
           icon: Icons.shopping_bag_outlined,
-          label: 'Catalogue',
+          label: 'Catalog',
           route: '/coach/store',
         ),
         _buildSubMenuItem(
           icon: Icons.favorite_outline,
-          label: 'Ma Wishlist',
+          label: 'My Wishlist',
           route: '/coach/store/wishlist',
         ),
         _buildSubMenuItem(
           icon: Icons.shopping_cart_outlined,
-          label: 'Mon Panier',
+          label: 'My Cart',
           route: '/coach/store/cart',
         ),
         _buildSubMenuItem(
           icon: Icons.receipt_outlined,
-          label: 'Mes Commandes',
+          label: 'My Orders',
           route: '/coach/store/orders',
         ),
       ];
@@ -478,22 +478,22 @@ class _ModernDrawerState extends ConsumerState<ModernDrawer> {
       return [
         _buildSubMenuItem(
           icon: Icons.shopping_bag_outlined,
-          label: 'Catalogue',
+          label: 'Catalog',
           route: '/store',
         ),
         _buildSubMenuItem(
           icon: Icons.favorite_outline,
-          label: 'Ma Wishlist',
+          label: 'My Wishlist',
           route: '/store/wishlist',
         ),
         _buildSubMenuItem(
           icon: Icons.shopping_cart_outlined,
-          label: 'Mon Panier',
+          label: 'My Cart',
           route: '/store/cart',
         ),
         _buildSubMenuItem(
           icon: Icons.receipt_outlined,
-          label: 'Mes Commandes',
+          label: 'My Orders',
           route: '/store/orders',
         ),
       ];

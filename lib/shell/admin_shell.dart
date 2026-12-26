@@ -22,13 +22,15 @@ class _AdminShellState extends ConsumerState<AdminShell> {
     return Scaffold(
       key: _scaffoldKey,
       drawer: ModernDrawer(currentLocation: widget.location),
-      body: widget.child,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.menu, color: Colors.white),
+          onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+        ),
+        title: const Text('Admin Panel'),
         backgroundColor: const Color(0xFF2F6BCB),
-        child: const Icon(Icons.menu, color: Colors.white),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.startTop,
+      body: widget.child,
     );
   }
 }
