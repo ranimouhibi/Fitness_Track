@@ -16,17 +16,8 @@ class CoachShell extends ConsumerStatefulWidget {
 class _CoachShellState extends ConsumerState<CoachShell> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
-  static const _tabs = [
-    ('/coach/training', 'Training', Icons.fitness_center),
-    ('/coach/nutrition', 'Nutrition', Icons.restaurant_menu),
-    ('/coach/store', 'Store', Icons.shopping_bag_outlined),
-    ('/coach/jobs', 'Jobs', Icons.work_outline),
-    ('/coach/profile', 'Profile', Icons.person_outline),
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final index = _tabs.indexWhere((t) => widget.location.startsWith(t.$1));
     return Scaffold(
       key: _scaffoldKey,
       drawer: ModernDrawer(currentLocation: widget.location),
@@ -36,15 +27,7 @@ class _CoachShellState extends ConsumerState<CoachShell> {
         backgroundColor: const Color(0xFF2F6BCB),
         child: const Icon(Icons.menu, color: Colors.white),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: index < 0 ? 0 : index,
-        onDestinationSelected: (i) => context.go(_tabs[i].$1),
-        destinations: [
-          for (final t in _tabs)
-            NavigationDestination(icon: Icon(t.$3), label: t.$2),
-        ],
-      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.startTop,
     );
   }
 }
