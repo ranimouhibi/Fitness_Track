@@ -20,7 +20,7 @@ class _NutritionPageState extends State<NutritionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.embedded ? null : AppBar(title: const Text('Nutrition')),
+      appBar: null, // Hidden when in shell
       body: Column(
         children: [
           Padding(

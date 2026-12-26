@@ -23,7 +23,7 @@ class _CoachesPageState extends State<CoachesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.isAdminView ? null : AppBar(title: const Text('Find a coach')),
+      appBar: null, // Hidden when in shell
       body: Column(
         children: [
           if (!widget.isAdminView)
