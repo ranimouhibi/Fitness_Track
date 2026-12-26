@@ -3,11 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/services/session_service.dart';
 import '../core/theme/app_colors.dart';
+import '../core/widgets/modern_drawer.dart';
 
-class AdminShell extends ConsumerWidget {
+class AdminShell extends ConsumerStatefulWidget {
   final Widget child;
   final String location;
   const AdminShell({super.key, required this.child, required this.location});
+
+  @override
+  ConsumerState<AdminShell> createState() => _AdminShellState();
+}
+
+class _AdminShellState extends ConsumerState<AdminShell> {
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
 
   static const _tabs = [
     ('/admin/training', 'Training', Icons.fitness_center),
@@ -17,17 +25,19 @@ class AdminShell extends ConsumerWidget {
   ];
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
-    final index = _tabs.indexWhere((t) => location.startsWith(t.$1));
+    final index = _tabs.indexWhere((t) => widget.location.startsWith(t.$1));
     
     return Scaffold(
+      key: _scaffoldKey,
+      drawer: ModernDrawer(currentLocation: widget.location),
       body: Column(
         children: [
           // Top Profile Bar
           Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
+              gradient: const LinearGradient(
                 colors: [Color(0xFF2F6BCB), Color(0xFF173B7A)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -36,7 +46,7 @@ class AdminShell extends ConsumerWidget {
                 BoxShadow(
                   color: Colors.black.withOpacity(0.1),
                   blurRadius: 8,
-                  offset: Offset(0, 2),
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
@@ -48,22 +58,28 @@ class AdminShell extends ConsumerWidget {
             ),
             child: Row(
               children: [
+                // Menu Button
+                IconButton(
+                  onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+                  icon: const Icon(Icons.menu, color: Colors.white, size: 28),
+                ),
+                const SizedBox(width: 8),
                 // Logo/Title
                 Container(
-                  padding: EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(Icons.admin_panel_settings, color: Colors.white, size: 24),
+                  child: const Icon(Icons.admin_panel_settings, color: Colors.white, size: 24),
                 ),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
+                      const Text(
                         'Admin Panel',
                         style: TextStyle(
                           color: Colors.white,
@@ -73,7 +89,7 @@ class AdminShell extends ConsumerWidget {
                       ),
                       Text(
                         '${session?.firstName ?? ''} ${session?.lastName ?? ''}',
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 12,
                         ),
@@ -83,12 +99,12 @@ class AdminShell extends ConsumerWidget {
                 ),
                 // Profile Menu
                 PopupMenuButton<String>(
-                  icon: CircleAvatar(
+                  icon: const CircleAvatar(
                     backgroundColor: Colors.white,
                     radius: 20,
                     child: Icon(Icons.person, color: Color(0xFF2F6BCB)),
                   ),
-                  offset: Offset(0, 50),
+                  offset: const Offset(0, 50),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -98,12 +114,12 @@ class AdminShell extends ConsumerWidget {
                         context.go('/admin/profile');
                         break;
                       case 'logout':
-                        _showLogoutDialog(context, ref);
+                        _showLogoutDialog();
                         break;
                     }
                   },
                   itemBuilder: (context) => [
-                    PopupMenuItem(
+                    const PopupMenuItem(
                       value: 'profile',
                       child: Row(
                         children: [
@@ -113,8 +129,8 @@ class AdminShell extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    PopupMenuDivider(),
-                    PopupMenuItem(
+                    const PopupMenuDivider(),
+                    const PopupMenuItem(
                       value: 'logout',
                       child: Row(
                         children: [
@@ -130,7 +146,7 @@ class AdminShell extends ConsumerWidget {
             ),
           ),
           // Main Content
-          Expanded(child: child),
+          Expanded(child: widget.child),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -149,16 +165,16 @@ class AdminShell extends ConsumerWidget {
     );
   }
 
-  void _showLogoutDialog(BuildContext context, WidgetRef ref) {
+  void _showLogoutDialog() {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Sign Out'),
-        content: Text('Are you sure you want to sign out?'),
+        title: const Text('Sign Out'),
+        content: const Text('Are you sure you want to sign out?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Cancel'),
+            child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () {
@@ -167,7 +183,7 @@ class AdminShell extends ConsumerWidget {
               context.go('/login');
             },
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: Text('Sign Out'),
+            child: const Text('Sign Out'),
           ),
         ],
       ),

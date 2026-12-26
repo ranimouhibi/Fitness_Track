@@ -25,17 +25,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: TrainStyle.pageBg,
-      appBar: widget.embedded ? null : AppBar(
-        title: const Text('Training',
-            style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0.5)),
-        centerTitle: false,
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: TrainStyle.hero),
-        ),
-      ),
+      appBar: null, // Hidden when in shell
       body: Column(
         children: [
           // Right padding keeps the sign-out button clear.

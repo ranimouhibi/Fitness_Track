@@ -2,11 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/services/session_service.dart';
+import '../core/widgets/modern_drawer.dart';
 
-class CoachShell extends ConsumerWidget {
+class CoachShell extends ConsumerStatefulWidget {
   final Widget child;
   final String location;
   const CoachShell({super.key, required this.child, required this.location});
+
+  @override
+  ConsumerState<CoachShell> createState() => _CoachShellState();
+}
+
+class _CoachShellState extends ConsumerState<CoachShell> {
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
 
   static const _tabs = [
     ('/coach/training', 'Training', Icons.fitness_center),
@@ -17,10 +25,28 @@ class CoachShell extends ConsumerWidget {
   ];
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final index = _tabs.indexWhere((t) => location.startsWith(t.$1));
+  Widget build(BuildContext context) {
+    final index = _tabs.indexWhere((t) => widget.location.startsWith(t.$1));
     return Scaffold(
-      body: child,
+      key: _scaffoldKey,
+      drawer: ModernDrawer(currentLocation: widget.location),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.menu),
+          onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+        ),
+        title: Text(_getPageTitle()),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF2F6BCB), Color(0xFF1E88E5)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+        ),
+      ),
+      body: widget.child,
       bottomNavigationBar: NavigationBar(
         selectedIndex: index < 0 ? 0 : index,
         onDestinationSelected: (i) => context.go(_tabs[i].$1),
@@ -30,5 +56,12 @@ class CoachShell extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  String _getPageTitle() {
+    for (final tab in _tabs) {
+      if (widget.location.startsWith(tab.$1)) return tab.$2;
+    }
+    return 'FitTrack';
   }
 }
