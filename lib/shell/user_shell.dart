@@ -30,23 +30,13 @@ class _UserShellState extends ConsumerState<UserShell> {
     return Scaffold(
       key: _scaffoldKey,
       drawer: ModernDrawer(currentLocation: widget.location),
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.menu),
-          onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-        ),
-        title: Text(_getPageTitle()),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFF2F6BCB), Color(0xFF1E88E5)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-        ),
-      ),
       body: widget.child,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+        backgroundColor: const Color(0xFF2F6BCB),
+        child: const Icon(Icons.menu, color: Colors.white),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
       bottomNavigationBar: NavigationBar(
         selectedIndex: index < 0 ? 0 : index,
         onDestinationSelected: (i) => context.go(_tabs[i].$1),
@@ -56,12 +46,5 @@ class _UserShellState extends ConsumerState<UserShell> {
         ],
       ),
     );
-  }
-
-  String _getPageTitle() {
-    for (final tab in _tabs) {
-      if (widget.location.startsWith(tab.$1)) return tab.$2;
-    }
-    return 'FitTrack';
   }
 }
